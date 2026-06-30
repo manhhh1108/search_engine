@@ -82,7 +82,17 @@ var Exment;
         static getListNaviData() {
             const tables = JSON.parse($('.tables').val());
             const search_execute_count = $('#search_execute_count');
-            const url = admin_url('search/lists&' + $.param({ query: $('.base_query').val() }));
+            // forward bộ lọc (ngày + người tạo) từ URL hiện tại vào AJAX.
+            const params = { query: $('.base_query').val() };
+            const cur = new URLSearchParams(window.location.search);
+            ['date_from', 'date_to'].forEach(function (k) { if (cur.get(k)) { params[k] = cur.get(k); } });
+            let users = cur.getAll('users[]');
+            if (!users.length && cur.get('users')) { users = cur.get('users').split(','); }
+            if (users.length) { params.users = users.join(','); }
+            // forward facets (trạng thái/phân loại) — giữ dạng mảng facets[].
+            let facets = cur.getAll('facets[]');
+            if (facets.length) { params['facets'] = facets; }
+            const url = admin_url('search/lists&' + $.param(params));
             // search target table names
             let searchTables = [];
             for (var i = 0; i < tables.length; i++) {

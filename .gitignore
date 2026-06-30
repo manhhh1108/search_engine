@@ -20,3 +20,7 @@ yarn-error.log
 
 # MeiliSearch runtime data (regenerated, never commit)
 /storage/meili_data
+
+# Visual brainstorm companion (mockups)
+.superpowers/
+docs
